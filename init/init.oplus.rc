@@ -111,6 +111,19 @@ on boot
 
     chmod 0000 /sys/kernel/oplus_display/hbm
 
+# Stock also programs the panel seed; render intent alone does not select its gamut.
+on property:sys.boot_completed=1 && property:persist.sys.sf.native_mode=0
+    write /sys/kernel/oplus_display/seed 102
+
+on property:sys.boot_completed=1 && property:persist.sys.sf.native_mode=256
+    write /sys/kernel/oplus_display/seed 101
+
+on property:sys.boot_completed=1 && property:persist.sys.sf.native_mode=258
+    write /sys/kernel/oplus_display/seed 101
+
+on property:sys.boot_completed=1 && property:persist.sys.sf.native_mode=259
+    write /sys/kernel/oplus_display/seed 100
+
 on property:ro.boot.prjname=*
     # Display
     setprop ro.separate.soft ${ro.boot.prjname}
