@@ -31,6 +31,8 @@ AXION_CAMERA_FRONT_INFO := 16
 AXION_MAINTAINER := V1NAY007
 # Processor name (underscores become spaces)
 AXION_PROCESSOR := Dimensity_8100
-TORCH_STR_SUPPORTED := true
-TARGET_INCLUDES_LOS_PREBUILTS := true
+# High Brightness Mode (HBM)
+HBM_SUPPORTED := true
+HBM_NODE := /sys/kernel/oplus_display/hbm
+TARGET_INCLUDE_GOOGLE_TELECOMM := false
 PERF_ANIM_OVERRIDE := true
